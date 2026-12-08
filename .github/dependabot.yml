@@ -11,6 +11,9 @@ updates:
       # Next 16 is a major upgrade of the viewer; take it deliberately, not from a bot.
       - dependency-name: next
         update-types: [version-update:semver-major]
+      # TypeScript majors change the compiler's checks; upgrade by hand and fix what breaks.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
