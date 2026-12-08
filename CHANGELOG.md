@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+**The licence is now the [Apache License 2.0](LICENSE)** instead of CC0 1.0. Version 0.2.0
+and earlier remain available under CC0. Indexes built with 0.2.0 stay valid; nothing needs
+to be reindexed.
+
+### Security
+
+- The viewer uses Next.js 15.5.29, which fixes three advisories in 15.5.28 (response
+  injection when forwarding fetched responses, an SVG check bypass in image optimisation and
+  cookie exposure on edge routes). The viewer uses none of those features.
+- PostCSS, which Next.js pins to 8.4.31, is overridden to 8.5.34, fixing four advisories about
+  source maps and `</style>` escaping. The viewer only runs PostCSS on its own styles at
+  build time.
+- `cross-spawn`, pulled in by `@react-three/drei`, moves to 7.1.2, fixing argument and command
+  injection on Windows.
+
+### Changed
+
+- The READMEs say which index their figures and screenshots come from: one built with 0.1.0,
+  whose chunker never split a provision.
+- Added a security policy, issue templates and a Dependabot configuration.
+
 ## 0.2.0 (2026-11-02)
 
 **Indexes built with 0.1.0 must be rebuilt.** `glv index` refuses to write into them

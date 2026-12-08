@@ -89,7 +89,9 @@ or until `glv project` writes a newer file. The route takes no parameters.
 **Sample.** `glv project` draws 40,000 chunks, balanced across countries. Each country gets an
 equal share, and the share of a country with fewer chunks flows to the larger ones. Malta's
 1,280 chunks are therefore all in the sample, while France contributes about 4,600 of its
-812,000. The order within each country is a hash of the chunk id and a seed, so the same seed
+812,000. These counts, like the screenshots, come from an index built with 0.1.0, whose chunker
+never split a provision (see the main README's section on the index); an index built with
+0.2.0 or later holds more chunks for the same countries. The order within each country is a hash of the chunk id and a seed, so the same seed
 draws the same sample from an unchanged index.
 
 **Layout.** UMAP (`umap-learn`) reduces the 768-dimensional embeddings to three dimensions,
