@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in glv or the web viewer does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go to the Security tab, not here (see SECURITY.md).
+        Before pasting output, remove API keys, passwords and private hostnames.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - glv (command line or TUI)
+        - Web viewer
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected and what you got instead.
+      placeholder: |
+        glv search "…" --country malta
+        Expected …, got …
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error or the relevant output. `glv check` output helps for connection problems.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`python -c \"import global_law_vector; print(global_law_vector.__version__)\"`"
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, Node.js version for the viewer, pgvector version.
+      placeholder: "Ubuntu 24.04, Python 3.12, pgvector 0.8.0"
+  - type: input
+    id: corpus
+    attributes:
+      label: Corpus
+      description: If the problem is with one corpus or file, its path in global-law.
+      placeholder: "malta/national/acts/cap/116/5.md"
