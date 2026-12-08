@@ -198,7 +198,11 @@ the act it belongs to. `chunk.text` stores the text alone.
 provision as it was indexed, even after the corpus has moved on.
 
 **Size.** At 768 dimensions a `halfvec` takes 1.5 KB per chunk, and the HNSW index is of a
-similar size. The ten-country index behind the screenshot holds 1.6 million chunks. The whole
+similar size. The ten-country index behind the screenshots, the search example at the top and the
+search timings and accuracy figures under [How search works](#how-search-works) holds 1.6
+million chunks. It was built with 0.1.0, whose
+chunker never split a provision (see the [changelog](CHANGELOG.md)), so it holds exactly one
+chunk per provision; the same countries indexed with 0.2.0 or later give more chunks. The whole
 tree has 4.5 million files and would give several times as many chunks, because corpora that
 store a whole act per file split heavily: Czechia's first 3,000 files gave 19 chunks each.
 
@@ -416,10 +420,15 @@ model and the decisions behind them.
 
 ## Licence
 
-The code is released under [CC0 1.0](LICENSE): no rights reserved.
+Copyright 2026 Marcelo Ceccon. The code and documentation are released under the
+[Apache License 2.0](LICENSE), which includes an express patent grant from every contributor.
+Versions up to and including 0.2.0 were released under CC0 1.0 and remain available on those
+terms.
 
-That covers this repository only. global-law's own repository is also CC0, but the law text
-lives in each country's repository under that repository's terms. An index built with `glv`
+That covers this repository's own work only. The test fixtures in `tests/fixtures/` are files
+copied from global-law corpora and keep the terms of the corpora they come from. global-law's
+own repository is CC0, but the law text lives in each country's repository under that
+repository's terms. An index built with `glv`
 contains that text in `chunk.text`, so publishing an index dump, a hosted search or the text
 of results is subject to the terms of the corpora it holds.
 

@@ -40,5 +40,6 @@ the problem rather than writing a synthetic one.
 
 ## Licence
 
-By contributing you agree that your contribution is released under
-[CC0 1.0](LICENSE), like the rest of the project.
+By contributing you agree that your contribution is released under the
+[Apache License 2.0](LICENSE), like the rest of the project (section 5 of the licence).
+Test fixtures you add from global-law corpora keep the terms of the corpus they come from.

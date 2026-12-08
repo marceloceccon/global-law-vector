@@ -7,7 +7,7 @@ name = "global-law-vector"
 dynamic = ["version"]
 description = "Semantic search over the global-law corpus: provisions embedded into PostgreSQL with pgvector"
 readme = "README.md"
-license = "CC0-1.0"
+license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Marcelo Ceccon" }]
 requires-python = ">=3.11"
