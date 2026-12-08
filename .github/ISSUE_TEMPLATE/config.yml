@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/marceloceccon/global-law-vector/security/advisories/new
+    about: Report security problems privately, not as a public issue.
+  - name: Problems with the law text itself
+    url: https://github.com/lexifina/global-law/issues
+    about: Missing, wrong or outdated provisions belong to global-law, not to this repository.
