@@ -19,6 +19,8 @@ export default function Overlay({
   onToggleDomain,
   onAllDomains,
   onMode,
+  booting,
+  onCinema,
 }: {
   data: PointsPayload;
   visible: Uint8Array;
@@ -30,6 +32,8 @@ export default function Overlay({
   onToggleDomain: (id: string) => void;
   onAllDomains: (on: boolean) => void;
   onMode: (mode: ColorMode) => void;
+  booting: boolean;
+  onCinema: () => void;
 }) {
   const { shown, perCountry, perDomain } = useMemo(() => {
     const perDomain = new Array<number>(data.domains.length).fill(0);
@@ -56,8 +60,15 @@ export default function Overlay({
         `run \`glv project\` for the UMAP layout.`;
 
   return (
-    <aside className="panel" aria-label="controls">
-      <h1>global-law-vector · embedding space</h1>
+    <aside className={booting ? "panel booting" : "panel"} aria-label="controls">
+      <p className="eyebrow">global-law-vector</p>
+      <div className="title-row">
+        <h1>Embedding space</h1>
+        <button type="button" className="hide" onClick={onCinema}>
+          Hide
+        </button>
+      </div>
+      <p className="lede">Each point is a provision. Nearness is similarity.</p>
       <p className="sub">
         showing <span className="count">{fmt(shown)}</span> points from{" "}
         <span className="count">{shownCountries}</span> {shownCountries === 1 ? "country" : "countries"}
@@ -141,6 +152,7 @@ export default function Overlay({
       <p className="foot">
         {caption}
         {data.model ? ` Embeddings: ${data.model}.` : ""} Drag to orbit, scroll to zoom, right-drag to pan.
+        Hover a point to name it. Press C to clear the panel.
       </p>
     </aside>
   );

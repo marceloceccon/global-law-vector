@@ -97,7 +97,7 @@ draws the same sample from an unchanged index.
 **Layout.** UMAP (`umap-learn`) reduces the 768-dimensional embeddings to three dimensions,
 with `n_neighbors=20`, `min_dist=0.1`, cosine distance and seed 42. The model is fitted on half
 of the sample, and `transform` places the other half. Coordinates are centred on the median and
-scaled so that 99 % of points lie within a radius of 1. The faint cube marks that extent. The
+scaled so that 99 % of points lie within a radius of 1. Three faint rings mark that extent. The
 axes themselves have no meaning. Distances are only meaningful locally: two points side by side
 are similar chunks, while the gap between two islands says little about how different they are.
 On the ten-country index, 84 % of a point's ten nearest neighbours in the layout come from the
@@ -128,16 +128,24 @@ This colouring is a reading aid, not a legal classification. Most statutes touch
 these areas, and many fit none of them well.
 
 **Rendering.** The page uses three.js through react-three-fiber. One buffer of points is drawn
-twice with additive blending: once as small soft discs in the point's colour, and once as a
-wide, very faint halo whose strength follows local density (`lib/spatial.ts`). Dense regions
-therefore read brighter. Colours reach the screen exactly as the legend shows them. Both
-colourings and the visibility of each point are vertex attributes, so switching colouring or
-toggling a checkbox costs no network request and no new geometry.
+twice: once as small soft discs in the point's colour, and once as a wide, very faint halo
+whose strength follows local density (`lib/spatial.ts`). The two layers, the country-centre
+glows and the threads stack with a screen blend, so overlapping discs settle on their own hue
+instead of summing to white. A glow sits on each island that stands apart, and the quieter
+parts of a country are joined by a thread to a nearby same-country point (`lib/constellation.ts`),
+so an island reads as a body. The threads never cross a country and never reach past a few
+mean spacings. Colours reach the screen as the legend shows them; a light bloom only lifts
+pixels that are already bright. Both colourings and the visibility of each point are
+vertex attributes, so switching colouring or toggling a checkbox costs no network request and
+no new geometry. On arrival the points ease in from a sphere and the camera closes in; after
+a pause it drifts until the pointer takes over. Hovering a point names its country and domain
+and brightens that group. Islands that sit apart from the others keep a name in the picture.
 
 ## Tuning
 
-The `size` and `alpha` props of the two layers at the bottom of `components/PointCloud.tsx`
-control how heavy the cloud looks. `glv project --points N` sets the sample size. 40,000 runs
+The `size` and `alpha` props of the two layers in `components/PointCloud.tsx` control how
+heavy the cloud looks. The core spends less energy where local density is high, which is
+what keeps a packed island in colour. `glv project --points N` sets the sample size. 40,000 runs
 smoothly on a laptop GPU, and 20,000 suits integrated graphics.
 
 ## Development
