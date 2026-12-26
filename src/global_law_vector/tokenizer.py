@@ -50,13 +50,23 @@ class HFTokenizer:
     exact = True
 
     def __init__(self, tok, name: str) -> None:
-        tok.no_truncation()
-        tok.no_padding()
+        # A model tokenizer.json enables truncation (512 on arctic-embed-m-v2.0) and
+        # padding. Both must be off, or a long act is counted as short and never split.
+        # tokenizers 0.x clears them with methods. 1.0 replaced those methods with
+        # attributes and moved encode() onto compile().
+        if hasattr(tok, "no_truncation"):
+            tok.no_truncation()
+            tok.no_padding()
+            self._encode = tok.encode
+        else:
+            tok.truncation = None
+            tok.padding = None
+            self._encode = tok.compile().encode
         self._tok = tok
         self.name = name
 
     def count(self, text: str) -> int:
-        return len(self._tok.encode(text, add_special_tokens=True).ids)
+        return len(self._encode(text, add_special_tokens=True).ids)
 
     @classmethod
     def from_file(cls, path: Path, name: str | None = None) -> HFTokenizer:

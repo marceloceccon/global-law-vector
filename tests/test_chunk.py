@@ -143,8 +143,15 @@ def test_tokenizer_file_truncation_does_not_cap_counts(tmp_path):
     from global_law_vector.tokenizer import HFTokenizer
 
     raw = _word_level(["lei"])
-    raw.enable_truncation(max_length=8)
-    raw.enable_padding(length=16, pad_token="[PAD]")
+    if hasattr(raw, "enable_truncation"):
+        raw.enable_truncation(max_length=8)
+        raw.enable_padding(length=16, pad_token="[PAD]")
+    else:
+        # tokenizers 1.0: [UNK] then [PAD] are appended by _word_level, so pad id is 2.
+        from tokenizers import Padding, Truncation
+
+        raw.truncation = Truncation(max_length=8)
+        raw.padding = Padding(length=16, pad_token="[PAD]", pad_id=2)
     path = tmp_path / "tokenizer.json"
     raw.save(str(path))
     assert '"max_length": 8' in path.read_text()  # the file itself still says 8
